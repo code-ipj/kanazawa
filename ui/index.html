@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Kanazawa</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <h1>Kanazawa <small>pump.fun factory radar</small></h1>
+  <nav id="tabs">
+    <button data-tab="factories" class="on">Factories</button>
+    <button data-tab="coins">Coins</button>
+    <button data-tab="creators">Creators</button>
+    <button data-tab="scan">Scan</button>
+    <button data-tab="live">Live</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+  <div class="actions"><button id="refresh">Refresh</button><button id="demo">Demo data</button></div>
+</header>
+<main>
+  <section id="factories"></section>
+  <section id="coins" hidden></section>
+  <section id="creators" hidden></section>
+  <section id="scan" hidden>
+    <p>Pull a creator wallet (all launches, dev buys, token sprays, funding) or a single mint (finds its creator, then does the same).</p>
+    <div class="row">
+      <select id="scan-kind"><option value="creator">Creator wallet</option><option value="mint">Mint</option></select>
+      <input id="scan-addr" placeholder="address" size="50"><button id="scan-go">Scan</button>
+    </div>
+    <pre id="scan-log"></pre>
+  </section>
+  <section id="live" hidden>
+    <p>Streams pump.fun launches over <code>logsSubscribe</code> (set a websocket URL in Settings). Alerts fire when a known high-graduation creator launches or a dev buys big.</p>
+    <div class="row"><button id="live-start">Start</button><button id="live-stop">Stop</button></div>
+    <pre id="live-log"></pre>
+  </section>
+  <section id="settings" hidden>
+    <label>RPC URL <input id="s-rpc" size="60" placeholder="https://mainnet.helius-rpc.com/?api-key=… (Helius enables fast history)"></label>
+    <label>WebSocket URL <input id="s-ws" size="60" placeholder="wss://mainnet.helius-rpc.com/?api-key=…"></label>
+    <label>Ignore wallets (comma separated: exchanges, routers) <input id="s-ignore" size="60"></label>
+    <label>Baseline graduation rate <input id="s-baseline" type="number" step="0.001" value="0.01"></label>
+    <label>Dev-buy flag (SOL) <input id="s-devbuy" type="number" value="20"></label>
+    <label>Fast graduation (s) <input id="s-fast" type="number" value="180"></label>
+    <label>Spray wallets (min) <input id="s-spray" type="number" value="5"></label>
+    <label><input id="s-bal" type="checkbox"> Look up funder balances on refresh</label>
+    <button id="s-save">Save</button>
+  </section>
+</main>
+<script src="app.js"></script>
+</body></html>

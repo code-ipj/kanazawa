@@ -1,0 +1,15 @@
+[package]
+name = "kanazawa-cli"
+version.workspace = true
+edition.workspace = true
+[[bin]]
+name = "kanazawa"
+path = "src/main.rs"
+[dependencies]
+kanazawa-core.workspace = true
+kanazawa-store.workspace = true
+kanazawa-ingest.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
