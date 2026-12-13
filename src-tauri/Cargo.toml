@@ -1,0 +1,18 @@
+[package]
+name = "kanazawa-app"
+version.workspace = true
+edition.workspace = true
+description = "Kanazawa: pump.fun memecoin factory detection (Tauri GUI)"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+kanazawa-core.workspace = true
+kanazawa-store.workspace = true
+kanazawa-ingest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+anyhow.workspace = true
